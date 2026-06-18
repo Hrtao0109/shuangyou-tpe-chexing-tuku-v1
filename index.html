@@ -189,7 +189,7 @@ function filterGallery() {
       const globalIdx = images.indexOf(img);
       const label = img.desc ? `${img.brand}${img.model} ${img.desc}` : `${img.brand}${img.model}`;
       return `<div class="card" onclick="openLightbox(${globalIdx})">
-        <img class="card-img" src="带标注/${img.file}" alt="${label}" loading="lazy">
+        <img class="card-img" src="${img.file}" alt="${label}" loading="lazy">
         <div class="card-info">
           <div class="card-model">${label}</div>
           <div class="card-desc">${img.year}</div>
@@ -208,7 +208,7 @@ function clearSearch() {
 function openLightbox(idx) {
   lightboxIdx = idx;
   const img = images[idx];
-  document.getElementById('lbImg').src = `带标注/${img.file}`;
+  document.getElementById('lbImg').src = img.file;
   const label = img.desc ? `${img.brand}${img.model} ${img.desc}` : `${img.brand}${img.model}`;
   document.getElementById('lbName').textContent = label;
   document.getElementById('lbDetail').textContent = img.year;
